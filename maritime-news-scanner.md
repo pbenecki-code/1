@@ -1,6 +1,28 @@
 ---
-name: maritime-news-scanner
-description: Use this skill when Paul asks for a roundup of recent maritime news, a daily news scan, story leads, or anything related to finding breaking/recent maritime industry stories. This skill defines the search strategy, source list, topic taxonomy, and output format for scanning the web for maritime news stories from the past four days that align with the editorial focus of The Maritime Executive. It incorporates English and foreign-language sources, verifies claims, and flags stories by editorial relevance. Results are automatically exported as a timestamped text file.
+name: "maritime-news-scanner"
+version: "1.1.0"
+author: "pbenecki-code"
+created: "2026-02-16"
+updated: "2026-02-17"
+tags:
+  - "maritime"
+  - "news"
+  - "scanner"
+  - "journalism"
+  - "tme"
+content_type: "skill"
+output_format: "txt"
+output_path: "/mnt/user-data/outputs/"
+description: >
+  Use this skill when Paul asks for a roundup of recent maritime news,
+  a daily news scan, story leads, or anything related to finding
+  breaking/recent maritime industry stories. This skill defines the
+  search strategy, source list, topic taxonomy, and output format for
+  scanning the web for maritime news stories from the past four days
+  that align with the editorial focus of The Maritime Executive. It
+  incorporates English and foreign-language sources, verifies claims,
+  and flags stories by editorial relevance. Results are automatically
+  exported as a timestamped text file.
 ---
 
 # Maritime News Scanner
@@ -9,7 +31,7 @@ description: Use this skill when Paul asks for a roundup of recent maritime news
 
 Perform a systematic scan of maritime industry news from the past four days (or a user-specified time window), producing a structured briefing of story leads organized by topic area. The scan should mirror the editorial priorities of **The Maritime Executive** (maritime-executive.com) and draw from both English-language and foreign-language sources to surface stories competitors may miss.
 
----
+***
 
 ## When to Use This Skill
 
@@ -18,13 +40,13 @@ Perform a systematic scan of maritime industry news from the past four days (or 
 - Paul asks for foreign-language maritime coverage on a topic
 - Paul wants a daily briefing or story list to share with Allan or Tony
 
----
+***
 
 ## Freshness Cutoff
 
 **Only include stories published within the last four calendar days from the date the scan is run.** Stories older than four days should be excluded from the briefing unless Paul specifically asks for a longer time window. When in doubt, check the publication date in search results and drop anything outside the window.
 
----
+***
 
 ## TME Deduplication Rule -- MANDATORY FOR EVERY STORY
 
@@ -44,7 +66,7 @@ Before including **any** story in the briefing -- regardless of size, topic, or 
 
 The goal is to give Paul a list of stories he hasn't already published, not a recap of his own site.
 
----
+***
 
 ## Editorial Focus Areas (Topic Taxonomy)
 
@@ -72,7 +94,7 @@ Organize all results into these categories, which reflect TME's coverage priorit
 12. **Ports & Infrastructure** -- Port investment, terminal operations, intermodal connections, dredging, **port/logistics M&A and acquisitions** (private equity, infrastructure funds buying port operators, terminal consolidation)
 13. **Humanitarian / Miscellaneous** -- Naval humanitarian missions, maritime heritage, notable personalities
 
----
+***
 
 ## Source List & Search Strategy
 
@@ -227,7 +249,7 @@ Also re-check `site:kustbevakningen.se` and `site:marinelink.com` if the scan ha
 
 **Why this matters:** Maritime incidents (fires, groundings, drone strikes) often break on weekends or overnight via coast guard agencies, X.com accounts, and wire services (Reuters/AP) hours before the maritime trade press picks them up. Without a late-breaking pass, the scan can miss stories that are already live by the time the briefing is delivered.
 
----
+***
 
 ## Output Format
 
@@ -257,7 +279,7 @@ Source links:
 8. **Do NOT include stories TME has already covered** unless there is a material update (see TME Deduplication Rule)
 9. **Do NOT include stories older than four days** unless Paul specifies a longer window
 
----
+***
 
 ## Auto-Export
 
@@ -269,7 +291,7 @@ After completing the briefing, **automatically export the full briefing as a tim
 4. Use the `present_files` tool to deliver the file to Paul.
 5. Do NOT ask Paul whether he wants the file -- just produce it automatically every time.
 
----
+***
 
 ## Verification Protocol
 
@@ -280,7 +302,7 @@ When scanning produces a striking or unusual claim:
 3. **Foreign-language exclusive stories**: Note when a story has not appeared in English-language media -- this could mean it's a genuine scoop OR an unreliable report
 4. **Cross-reference major breaking news** with at least one additional search to confirm
 
----
+***
 
 ## Tone & Presentation
 
@@ -290,7 +312,7 @@ When scanning produces a striking or unusual claim:
 - If a story connects to something Paul has covered or discussed before, note the connection briefly
 - Maritime-specific terminology is fine -- Paul is a working maritime journalist with hands-on experience
 
----
+***
 
 ## Example Invocation
 
@@ -321,7 +343,7 @@ When scanning produces a striking or unusual claim:
 7. Present focused briefing on Naval/Defense category only
 8. Auto-export as .txt file
 
----
+***
 
 ## Lessons Learned (Failure Modes from Past Scans)
 
@@ -382,7 +404,7 @@ This section documents known failure modes from previous scan sessions and how t
 **Root cause**: No dedicated search for port/logistics M&A. Infrastructure fund acquisitions of port operators (Macquarie, Brookfield, DP World) are reported in financial press (Bloomberg, CNBC, Australian financial media) not maritime trade press.
 **Fix**: A mandatory `port logistics acquisition M&A` search has been added to Round 1. "Ports & Infrastructure" now explicitly includes port/logistics M&A and acquisitions. Bloomberg is already a priority general news source.
 
----
+***
 
 ## Maintenance Notes
 
